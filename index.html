@@ -420,6 +420,49 @@ section:has(> .mancha){position:relative;overflow:hidden}
   .sec-head{margin-bottom:1.9rem}
 }
 
+/* ---------- test de nivel ----------
+   Usa la misma tarjeta y las mismas opciones que el formulario, para que
+   se sienta parte de la página y no un widget pegado. */
+.test__intro{display:grid;gap:1.4rem;justify-items:start}
+.test__facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.test__facts li{font-family:var(--subtitulos);font-size:var(--step--1);font-weight:700;
+  background:var(--azul-suave);color:var(--cobalt-ink);padding:.35rem .7rem;border-radius:2px}
+.test__top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem}
+.test__lvl{font-family:var(--subtitulos);font-size:var(--step--2);font-weight:700;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2)}
+.test__bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:1.6rem}
+.test__bar span{display:block;height:100%;width:0;background:var(--cobalt);transition:width .25s ease}
+.test__q{padding:0;border:0;margin:0;min-width:0}
+.test__q legend{display:block;width:100%;padding:0;margin-bottom:.4rem}
+.test__q legend:focus{outline:none}
+.test__q .q__hint{margin-left:0}
+.test__q .opts{margin-left:0;margin-top:1rem}
+.opt--nose span{color:var(--ink-2);font-style:italic}
+.test__nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.test__res:focus{outline:none}
+.test__code{font-family:var(--titulos);font-weight:800;color:var(--cobalt-ink);
+  font-size:var(--step-1);margin-top:.9rem}
+.test__res h2{font-size:var(--step-4);margin:.15rem 0 .7rem}
+.test__score{margin-top:1rem;font-weight:600}
+.test__blocks{list-style:none;margin:1.25rem 0 1.6rem;padding:0;border-top:1px solid var(--line)}
+.test__blocks li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.8rem;align-items:center;
+  padding:.6rem .5rem;border-bottom:1px solid var(--line);font-size:var(--step--1)}
+.test__blocks li.is-me{background:var(--azul-suave);font-weight:700}
+.test__blocks .cod{font-weight:800;color:var(--cobalt-ink);font-variant-numeric:tabular-nums}
+.test__dots{display:flex;gap:.3rem}
+.test__dots i{width:.7rem;height:.7rem;border-radius:50%;background:var(--line-strong);opacity:.5}
+.test__dots i.ok{background:var(--cobalt);opacity:1}
+.test__rec{border-left:3px solid var(--verde-musgo);padding-left:1.1rem;color:var(--ink-2);margin-bottom:1.6rem}
+.test__review{list-style:none;padding:0;margin:2rem 0 0;border-top:1px solid var(--line)}
+.test__review li{padding-block:1rem;border-bottom:1px solid var(--line);display:grid;gap:.35rem}
+.test__review .rq{font-family:var(--subtitulos);font-weight:600}
+.test__review .ra{font-size:var(--step--1);font-weight:600}
+.test__review .ra.ok{color:var(--verde-musgo)}
+.test__review .ra.bad{color:var(--alerta)}
+.test__review .rw{font-size:var(--step--1);color:var(--ink-2)}
+
 .foot{border-top:1px solid var(--line);padding-block:2.5rem 3.5rem}
 .foot__in{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
 .foot p,.foot a{font-size:var(--step--1);color:var(--ink-2)}
@@ -434,6 +477,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
       <a href="#modalidades">Modalidades</a>
       <a href="#intensivo">Intensivo</a>
       <a href="#niveles">Niveles</a>
+      <a href="#test">Test de nivel</a>
       <a href="#formulario">Formulario</a>
     </nav>
     <a class="bar__cta" href="#formulario">Quiero empezar</a>
@@ -705,10 +749,65 @@ section:has(> .mancha){position:relative;overflow:hidden}
     </div>
   </section>
 
+  <section class="wrap" id="test">
+    <div class="sec-head col">
+      <p class="eyebrow">Test de nivel</p>
+      <h2>¿En qué escalón estás? Averigualo en cinco minutos.</h2>
+      <p class="lede">Veinte preguntas de opción múltiple, de la más fácil a la más difícil. Al final ves tu nivel, qué te salió bien y la explicación de cada respuesta.</p>
+    </div>
+    <div class="formcard">
+
+      <div class="test__intro" id="testIntro">
+        <ul class="test__facts">
+          <li>20 preguntas</li>
+          <li>5 minutos</li>
+          <li>Resultado al instante</li>
+        </ul>
+        <p>Si una pregunta no la sabés, marcá <strong>«No sé»</strong>. Adivinar solo te da un nivel que no es el tuyo.</p>
+        <button class="btn btn--lg" type="button" id="testStart">Empezar el test</button>
+        <p class="note">Es una orientación. El nivel real lo confirmamos juntos en la primera clase, que es gratis.</p>
+      </div>
+
+      <div id="testRun" hidden>
+        <div class="test__top">
+          <span class="q__n" id="testCount">01 / 20</span>
+          <span class="test__lvl" id="testBlock">Preguntas de nivel 01</span>
+        </div>
+        <div class="test__bar" aria-hidden="true"><span id="testFill"></span></div>
+        <fieldset class="test__q">
+          <legend class="q__t" id="testQ" tabindex="-1"></legend>
+          <p class="q__hint" id="testHint"></p>
+          <div class="opts" id="testOpts"></div>
+        </fieldset>
+        <div class="test__nav">
+          <button class="linkish" type="button" id="testPrev">Anterior</button>
+          <button class="btn" type="button" id="testNext" disabled>Siguiente</button>
+        </div>
+      </div>
+
+      <div class="test__res" id="testRes" tabindex="-1" hidden>
+        <p class="br-note">Tu resultado</p>
+        <p class="test__code" id="resCode"></p>
+        <h2 id="resName"></h2>
+        <p class="lede" id="resWhat"></p>
+        <p class="test__score" id="resScore"></p>
+        <ol class="test__blocks" id="resBlocks"></ol>
+        <p class="test__rec" id="resRec"></p>
+        <div class="done__actions">
+          <a class="btn" href="#formulario" id="resCta">Quiero mi primera clase gratis</a>
+          <button class="linkish" type="button" id="resReview" aria-expanded="false" aria-controls="resList">Ver mis respuestas</button>
+          <button class="linkish" type="button" id="resAgain">Hacer el test de nuevo</button>
+        </div>
+        <ol class="test__review" id="resList" hidden></ol>
+      </div>
+
+    </div>
+  </section>
+
   <svg class="band" data-tiles aria-hidden="true"></svg>
 
   <section class="wrap">
-    <svg class="mancha" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg class="mancha\" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <path d="M44 21C82 2 141 8 168 39c27 31 22 83-3 115-25 32-75 43-110 24C20 159 2 116 8 78 14 40 20 33 44 21Z" fill="currentColor"/>
     </svg>
     <div class="about">
@@ -981,16 +1080,286 @@ document.getElementById("backBtn").addEventListener("click", () => {
   const seccion = document.getElementById("formulario");
   if (!barra || !hero || !seccion || !("IntersectionObserver" in window)) return;
 
-  let heroFuera = false, formALaVista = false;
+  let heroFuera = false, formALaVista = false, testALaVista = false;
   const actualizar = () => {
-    barra.classList.toggle("is-on", heroFuera && !formALaVista && !done.classList.contains("is-on"));
+    barra.classList.toggle("is-on", heroFuera && !formALaVista && !testALaVista && !done.classList.contains("is-on"));
   };
   new IntersectionObserver(([e]) => { heroFuera = !e.isIntersecting; actualizar(); },
     {rootMargin: "-80px 0px 0px 0px"}).observe(hero);
   new IntersectionObserver(([e]) => { formALaVista = e.isIntersecting; actualizar(); })
     .observe(seccion);
+  const test = document.getElementById("test");
+  if (test) new IntersectionObserver(([e]) => { testALaVista = e.isIntersecting; actualizar(); })
+    .observe(test);
 
   form.addEventListener("submit", () => setTimeout(actualizar, 0));
+})();
+
+/* --- test de nivel ---
+   20 preguntas en 5 bloques de 4, uno por cada escalón de "Niveles".
+   En cada pregunta la respuesta correcta es la PRIMERA de la lista
+   (en pantalla se mezclan). Para cambiar una pregunta, editá esta tabla. */
+const TEST_NIVELES = [
+  ["Arrancás de cero", "Presentarte, pedir en un bar, sobrevivir un fin de semana en Río sin hacer señas.",
+   "Arrancar de cero es lo más fácil: no hay vicios que desarmar. En clases particulares armamos un plan a tu medida y en la primera clase ya salís diciendo algo."],
+  ["Te soltás", "Contar tu rutina, resolver un hotel o una farmacia, entender indicaciones en la calle.",
+   "Ya tenés la base. Lo que sigue es ordenar lo que sabés y empezar a hablar sin traducir del español: clases particulares, con foco en tu objetivo."],
+  ["Conversás", "Sostener una charla larga, opinar, ver series brasileñas sin depender de los subtítulos.",
+   "Ya podés sostener una charla. Lo que te falta es kilometraje hablando: la conversación en grupo es justo para eso, y si tenés una fecha, el intensivo."],
+  ["Trabajás en portugués", "Reuniones, mails, presentaciones y discusiones técnicas sin buscar las palabras.",
+   "Lo tuyo ya es pulir: el subjuntivo, el registro formal, la pronunciación fina. Clases particulares con material de tu trabajo, o el intensivo si hay una fecha."],
+  ["Hablás natural", "Chistes, ironía, cambiar de registro. Ya nadie te pregunta de dónde sos.",
+   "Estás muy arriba. La conversación en grupo te sirve para mantenerlo vivo, y en particulares trabajamos los detalles que todavía delatan el español."]
+];
+
+const TEST_PREGUNTAS = [
+  /* ---- 01 ---- */
+  {q: "—Oi! Tudo bem?", h: "Elegí la respuesta más natural.",
+   o: ["Tudo bem, e você?", "Bem, gracias. E você?", "Tudo bom dia!", "Obrigado, de nada."],
+   w: "«Tudo bem?» se contesta con «tudo bem» (o «tudo ótimo») y se devuelve la pregunta. «Gracias» es español: en portugués es «obrigado» u «obrigada»."},
+  {q: "Eu ___ argentino, mas moro no Brasil.", h: "Completá la frase.",
+   o: ["sou", "estou", "é", "tenho"],
+   w: "Para la nacionalidad se usa «ser»: «eu sou». «É» es la forma de ele, ela y você."},
+  {q: "—Quantos anos você tem? —___", h: "Elegí la respuesta correcta.",
+   o: ["Tenho trinta anos.", "Sou trinta anos.", "Tenho trinta años.", "Estou trinta anos."],
+   w: "Como en español, la edad se «tiene». Ojo con la ortografía: «anos», sin ñ. El sonido de la ñ en portugués se escribe «nh»: «amanhã», «espanhol»."},
+  {q: "¿Cómo se dice «el desayuno» en portugués?",
+   o: ["o café da manhã", "o almoço", "o jantar", "o lanche"],
+   w: "«Almoço» es el almuerzo, «jantar» la cena y «lanche» la merienda o algo al paso. El desayuno es «café da manhã»."},
+
+  /* ---- 02 ---- */
+  {q: "En portugués, «esquisito» quiere decir…",
+   o: ["raro, extraño", "delicioso, exquisito", "elegante", "caro"],
+   w: "Falso amigo clásico. Si algo está rico se dice «delicioso» o «gostoso». «Que comida esquisita!» no es un elogio."},
+  {q: "Ontem eu ___ ao cinema com meus amigos.", h: "Completá la frase.",
+   o: ["fui", "vou", "ia", "foi"],
+   w: "«Ontem» (ayer) pide pretérito: «eu fui». «Foi» es la forma de ele, ela y você."},
+  {q: "Eu moro ___ São Paulo e trabalho ___ centro da cidade.", h: "Completá la frase.",
+   o: ["em / no", "no / em", "en / en el", "em / em o"],
+   w: "«Em» se une al artículo: em + o = «no», em + a = «na». La mayoría de las ciudades van sin artículo: «em São Paulo», pero «no centro», «na rua»."},
+  {q: "A gente ___ muito cansado depois da viagem.", h: "Completá la frase.",
+   o: ["ficou", "ficamos", "ficaram", "fiquei"],
+   w: "«A gente» es la forma más común de decir «nosotros» en Brasil, pero se conjuga como ele o ela: «a gente ficou», «a gente vai». «A gente ficamos» se escucha, pero no es la forma correcta."},
+
+  /* ---- 03 ---- */
+  {q: "Un amigo te escribe: «Cê tá a fim de ir pra praia amanhã?». ¿Qué te pregunta?",
+   o: ["¿Tenés ganas de ir a la playa mañana?", "¿Terminaste de ir a la playa?", "¿Estás cerca de la playa?", "¿Al final vas a la playa mañana?"],
+   w: "«Cê tá» es «você está» como se dice de verdad, «pra» es «para», y «estar a fim de» es tener ganas. Nada de esto viene en los manuales, y es lo primero que vas a escuchar."},
+  {q: "Se eu ___ mais tempo, estudaria português todos os dias.", h: "Completá la frase.",
+   o: ["tivesse", "tenho", "tiver", "teria"],
+   w: "Igual que en español («si tuviera»), para algo hipotético va «se» + imperfecto del subjuntivo. «Tivesse» es el «tuviera»."},
+  {q: "Quando você ___ tempo, me liga!", h: "Completá la frase.",
+   o: ["tiver", "tem", "tenha", "terá"],
+   w: "Donde el español dice «cuando tengas», el portugués usa el futuro del subjuntivo: «quando você tiver». Es un tiempo que el español ya no usa, y por eso cuesta tanto al principio."},
+  {q: "En portugués, el verbo «contestar» significa…",
+   o: ["discutir, cuestionar", "responder", "atender el teléfono", "aceptar"],
+   w: "Otro falso amigo: «contestar» es discutir o impugnar («ele vai contestar a multa»). Para responder una pregunta o un mensaje se usa «responder»."},
+
+  /* ---- 04 ---- */
+  {q: "En un mail de trabajo, ¿cuál es la forma más natural de decir «te adjunto el informe»?",
+   o: ["Segue em anexo o relatório.", "Te adjunto o informe.", "Anexo-te o relatório.", "Vai junto o informe."],
+   w: "«Segue em anexo» (o «segue anexo») es la fórmula de todos los días en los mails. Y el informe de trabajo se dice «relatório»."},
+  {q: "Embora ele ___ experiência, ainda não conseguiu emprego.", h: "Completá la frase.",
+   o: ["tenha", "tem", "tinha", "terá"],
+   w: "«Embora» (aunque) siempre pide subjuntivo: «embora ele tenha». En español «aunque tiene» y «aunque tenga» valen; en portugués, con «embora», no hay opción."},
+  {q: "Precisamos ___ a reunião para a semana que vem.", h: "Completá la frase: queremos postergarla.",
+   o: ["adiar", "adiantar", "acordar", "apressar"],
+   w: "«Adiar» es postergar. Cuidado: «adiantar» es lo contrario, adelantar. Y «acordar» es despertarse."},
+  {q: "O gerente pediu para nós ___ o projeto hoje.", h: "Completá la frase.",
+   o: ["entregarmos", "entregar", "entreguemos", "entregamos"],
+   w: "Es el infinitivo personal, otra cosa que el español no tiene: el infinitivo se conjuga según quién hace la acción. «Para nós entregarmos», «para eles entregarem». En la charla se simplifica, pero en el trabajo se nota."},
+
+  /* ---- 05 ---- */
+  {q: "«Paguei o maior mico na festa.» ¿Qué pasó?",
+   o: ["Pasé mucha vergüenza.", "Pagué todas las bebidas.", "Me peleé con alguien.", "Llegué tardísimo."],
+   w: "«Pagar mico» es hacer el ridículo. Y «o maior» es como el brasileño intensifica casi todo: «o maior calor», «a maior fila»."},
+  {q: "«A prova era difícil, mas ela tirou de letra.» ¿Qué quiere decir?",
+   o: ["Le resultó fácil.", "Se la copió.", "La dejó por la mitad.", "La rindió por escrito."],
+   w: "«Tirar de letra» es hacer algo con total facilidad. Que acá sea un examen es casualidad: se usa para cualquier desafío."},
+  {q: "Quem dera eu ___ falar assim!", h: "Completá la frase.",
+   o: ["pudesse", "posso", "puder", "poderia"],
+   w: "«Quem dera» es un «ojalá» para deseos difíciles o imposibles, y pide imperfecto del subjuntivo: «quem dera eu pudesse» es «ojalá pudiera»."},
+  {q: "«Fica frio, vai dar tudo certo.» ¿Qué significa?",
+   o: ["Tranquilo, todo va a salir bien.", "Abrigate, que hace frío.", "Quedate quieto, ya termina.", "Esperá afuera, ya te llaman."],
+   w: "«Ficar frio» es mantener la calma, y «dar certo» es salir bien. Si lo entendiste sin pensarlo, ya estás pensando en portugués."}
+];
+
+(function testNivel(){
+  const NO_SE = -1;
+  const POR_BLOQUE = 4;
+  const total = TEST_PREGUNTAS.length;
+  const $ = id => document.getElementById(id);
+  const intro = $("testIntro"), run = $("testRun"), res = $("testRes");
+  if (!intro || !run || !res) return;
+  const qEl = $("testQ"), hint = $("testHint"), opts = $("testOpts");
+  const prev = $("testPrev"), next = $("testNext");
+  const dos = n => String(n).padStart(2, "0");
+
+  let orden = [], resp = [], i = 0, resumen = "";
+
+  const mezclar = n => {
+    const a = Array.from({length: n}, (_, k) => k);
+    for (let k = n - 1; k > 0; k--){
+      const j = Math.floor(Math.random() * (k + 1));
+      [a[k], a[j]] = [a[j], a[k]];
+    }
+    return a;
+  };
+
+  const traerALaVista = el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * .6) el.scrollIntoView({behavior: "smooth", block: "start"});
+  };
+
+  function pintar(){
+    const p = TEST_PREGUNTAS[i];
+    $("testCount").textContent = dos(i + 1) + " / " + total;
+    $("testBlock").textContent = "Preguntas de nivel " + dos(Math.floor(i / POR_BLOQUE) + 1);
+    $("testFill").style.width = (i / total * 100) + "%";
+    qEl.textContent = p.q;
+    hint.textContent = p.h || "";
+    hint.hidden = !p.h;
+    opts.textContent = "";
+    orden[i].concat(NO_SE).forEach(idx => {
+      const label = document.createElement("label");
+      label.className = "opt" + (idx === NO_SE ? " opt--nose" : "");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "testOpt";
+      input.value = idx;
+      input.checked = resp[i] === idx;
+      const span = document.createElement("span");
+      span.textContent = idx === NO_SE ? "No sé" : p.o[idx];
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    prev.style.visibility = i === 0 ? "hidden" : "visible";
+    next.disabled = resp[i] === null;
+    next.textContent = i === total - 1 ? "Ver mi resultado" : "Siguiente";
+  }
+
+  function empezar(){
+    orden = TEST_PREGUNTAS.map(p => mezclar(p.o.length));
+    resp = TEST_PREGUNTAS.map(() => null);
+    i = 0;
+    intro.hidden = true;
+    res.hidden = true;
+    run.hidden = false;
+    pintar();
+    qEl.focus({preventScroll: true});
+    traerALaVista(run);
+  }
+
+  function resultado(){
+    const ok = resp.map(r => r === 0);
+    const bloques = TEST_NIVELES.map((_, b) =>
+      ok.slice(b * POR_BLOQUE, (b + 1) * POR_BLOQUE).filter(Boolean).length);
+    /* Se sube de escalón mientras se aprueben los bloques en orden
+       (3 de 4). Así un acierto suelto en lo difícil no infla el nivel. */
+    let aprobados = 0;
+    while (aprobados < bloques.length && bloques[aprobados] >= 3) aprobados++;
+    const nivel = Math.min(TEST_NIVELES.length, aprobados + 1);
+    const n = TEST_NIVELES[nivel - 1];
+    const aciertos = ok.filter(Boolean).length;
+
+    $("resCode").textContent = "Nivel " + dos(nivel);
+    $("resName").textContent = n[0];
+    $("resWhat").textContent = n[1];
+    $("resScore").textContent = aciertos + " de " + total + " respuestas correctas.";
+    $("resRec").textContent = n[2];
+
+    const lista = $("resBlocks");
+    lista.textContent = "";
+    TEST_NIVELES.forEach((nv, b) => {
+      const li = document.createElement("li");
+      if (b === nivel - 1) li.className = "is-me";
+      const cod = document.createElement("span");
+      cod.className = "cod";
+      cod.textContent = dos(b + 1);
+      const nom = document.createElement("span");
+      nom.textContent = nv[0];
+      const dots = document.createElement("span");
+      dots.className = "test__dots";
+      dots.setAttribute("role", "img");
+      dots.setAttribute("aria-label", bloques[b] + " de " + POR_BLOQUE + " correctas");
+      for (let k = 0; k < POR_BLOQUE; k++){
+        const d = document.createElement("i");
+        if (k < bloques[b]) d.className = "ok";
+        dots.appendChild(d);
+      }
+      li.appendChild(cod); li.appendChild(nom); li.appendChild(dots);
+      lista.appendChild(li);
+    });
+
+    const repaso = $("resList");
+    repaso.textContent = "";
+    TEST_PREGUNTAS.forEach((p, k) => {
+      const li = document.createElement("li");
+      const q = document.createElement("p");
+      q.className = "rq";
+      q.textContent = dos(k + 1) + ". " + p.q;
+      const a = document.createElement("p");
+      a.className = "ra " + (ok[k] ? "ok" : "bad");
+      a.textContent = ok[k]
+        ? "✓ " + p.o[0]
+        : "✗ Tu respuesta: " + (resp[k] === NO_SE ? "No sé" : p.o[resp[k]]) + " · Correcta: " + p.o[0];
+      const w = document.createElement("p");
+      w.className = "rw";
+      w.textContent = p.w;
+      li.appendChild(q); li.appendChild(a); li.appendChild(w);
+      repaso.appendChild(li);
+    });
+    repaso.hidden = true;
+    $("resReview").textContent = "Ver mis respuestas";
+    $("resReview").setAttribute("aria-expanded", "false");
+
+    resumen = "Test de nivel: Nivel " + dos(nivel) + " (" + n[0] + "), " + aciertos + "/" + total + " correctas.";
+
+    run.hidden = true;
+    res.hidden = false;
+    res.focus({preventScroll: true});
+    traerALaVista(res);
+  }
+
+  opts.addEventListener("change", e => {
+    resp[i] = Number(e.target.value);
+    next.disabled = false;
+  });
+  next.addEventListener("click", () => {
+    if (resp[i] === null) return;
+    if (i < total - 1){
+      i++;
+      pintar();
+      qEl.focus({preventScroll: true});
+      traerALaVista(run);
+    } else {
+      resultado();
+    }
+  });
+  prev.addEventListener("click", () => {
+    if (i === 0) return;
+    i--;
+    pintar();
+    qEl.focus({preventScroll: true});
+  });
+  $("testStart").addEventListener("click", empezar);
+  $("resAgain").addEventListener("click", empezar);
+  $("resReview").addEventListener("click", ev => {
+    const lista = $("resList");
+    lista.hidden = !lista.hidden;
+    ev.currentTarget.textContent = lista.hidden ? "Ver mis respuestas" : "Ocultar mis respuestas";
+    ev.currentTarget.setAttribute("aria-expanded", String(!lista.hidden));
+  });
+
+  /* Al ir al formulario, el resultado queda escrito en el campo libre: así
+     le llega a Tati con el resto de las respuestas (planilla y WhatsApp). */
+  $("resCta").addEventListener("click", () => {
+    const campo = document.getElementById("intentos");
+    if (!campo || !resumen) return;
+    const previo = campo.value.replace(/^Test de nivel:.*(\n\n)?/, "");
+    campo.value = resumen + (previo ? "\n\n" + previo : "");
+  });
 })();
 
 copyBtn.addEventListener("click", ev => {
