@@ -463,6 +463,39 @@ section:has(> .mancha){position:relative;overflow:hidden}
 .test__review .ra.bad{color:var(--alerta)}
 .test__review .rw{font-size:var(--step--1);color:var(--ink-2)}
 
+/* ---------- cursos grabados ---------- */
+.pasos{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;list-style:none;padding:0;margin:.4rem 0 0}
+.pasos li{display:flex;align-items:center;gap:.55rem;font-weight:600;font-size:var(--step--1)}
+.pasos span{width:1.75rem;height:1.75rem;border-radius:50%;background:var(--cobalt);color:#fff;
+  display:grid;place-items:center;font-size:.8rem;font-weight:800;flex:none}
+.cursos{display:grid;gap:1.25rem;align-items:start}
+@media(min-width:960px){.cursos{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.curso .btn{width:100%;text-align:center}
+.curso .card__foot{display:grid;gap:.6rem}
+.card .curso__datos{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0!important;margin:0}
+.curso__datos li{font-family:var(--subtitulos);font-size:var(--step--2);font-weight:700;
+  background:var(--azul-suave);color:var(--cobalt-ink);padding:.28rem .55rem;border-radius:2px}
+.card .curso__promo{display:inline-block;background:var(--verde-musgo);color:#fff;font-size:var(--step--2);
+  font-weight:800;text-transform:uppercase;letter-spacing:.09em;padding:.3rem .6rem;border-radius:2px;margin-bottom:.55rem}
+.curso__boleto{display:flex;align-items:center;gap:.55rem;margin-top:.75rem;
+  background:rgba(229,169,59,.17);border-radius:3px;padding:.55rem .75rem;font-size:var(--step--1);color:var(--ink)}
+.curso .precio__ahora{color:var(--ink)}
+.card .curso__boleto{color:var(--ink)}
+.curso__boleto svg{width:1.35rem;height:1.35rem;flex:none;color:var(--alerta)}
+.curso__boleto strong{font-weight:800}
+.curso__mods{border-top:1px solid var(--line);padding-top:.8rem}
+.curso__mods summary{cursor:pointer;font-weight:600;font-size:var(--step--1);color:var(--cobalt-ink)}
+.curso__mods ol{margin:.8rem 0 0;padding-left:1.3rem;display:grid;gap:.55rem;font-size:var(--step--1);color:var(--ink-2)}
+.curso__mods li strong{display:block;color:var(--ink);font-weight:600}
+.cursos__pie{margin-top:1.5rem}
+.test__animo{font-family:var(--subtitulos);font-size:var(--step-1);line-height:1.45;color:var(--ink);
+  background:var(--azul-suave);border-radius:16px 16px 16px 2px;padding:1rem 1.2rem;margin-top:1.2rem}
+.test__reco{margin-top:2rem;display:grid;gap:.8rem}
+.test__reco .test__rec{margin-bottom:.4rem}
+.test__msg{margin-top:1.75rem;margin-bottom:0}
+.test__msg .btn{padding:.6rem 1.1rem;font-size:var(--step--1)}
+.test__detalle{margin-top:2.25rem}
+
 .foot{border-top:1px solid var(--line);padding-block:2.5rem 3.5rem}
 .foot__in{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
 .foot p,.foot a{font-size:var(--step--1);color:var(--ink-2)}
@@ -478,6 +511,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
       <a href="#intensivo">Intensivo</a>
       <a href="#niveles">Niveles</a>
       <a href="#test">Test de nivel</a>
+      <a href="#cursos">Cursos grabados</a>
       <a href="#formulario">Formulario</a>
     </nav>
     <a class="bar__cta" href="#formulario">Quiero empezar</a>
@@ -504,7 +538,8 @@ section:has(> .mancha){position:relative;overflow:hidden}
         </div>
         <div class="hero__actions">
           <span class="gratis">Primera clase gratis</span>
-          <a class="btn btn--ghost" href="#modalidades">Ver precios y niveles</a>
+          <a class="btn" href="#test">Hacé el test de nivel gratis</a>
+          <a class="btn btn--ghost" href="#cursos">Ver cursos grabados</a>
         </div>
         <p class="note hero__fine">Son 5 preguntas rápidas y lleva dos minutos. Con eso Tati te arma una propuesta concreta.</p>
 
@@ -753,7 +788,8 @@ section:has(> .mancha){position:relative;overflow:hidden}
     <div class="sec-head col">
       <p class="eyebrow">Test de nivel</p>
       <h2>¿En qué escalón estás? Averigualo en cinco minutos.</h2>
-      <p class="lede">Veinte preguntas de opción múltiple, de la más fácil a la más difícil. Al final ves tu nivel, qué te salió bien y la explicación de cada respuesta.</p>
+      <p class="lede">Veinte preguntas de opción múltiple, de la más fácil a la más difícil. Al final ves tu nivel, el curso que te corresponde y la explicación de cada respuesta.</p>
+      <ol class="pasos"><li><span>1</span>Hacés el test</li><li><span>2</span>Ves tu nivel</li><li><span>3</span>Elegís tu curso</li></ol>
     </div>
     <div class="formcard">
 
@@ -762,6 +798,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
           <li>20 preguntas</li>
           <li>5 minutos</li>
           <li>Resultado al instante</li>
+          <li>Gratis</li>
         </ul>
         <p>Si una pregunta no la sabés, marcá <strong>«No sé»</strong>. Adivinar solo te da un nivel que no es el tuyo.</p>
         <button class="btn btn--lg" type="button" id="testStart">Empezar el test</button>
@@ -790,24 +827,48 @@ section:has(> .mancha){position:relative;overflow:hidden}
         <p class="test__code" id="resCode"></p>
         <h2 id="resName"></h2>
         <p class="lede" id="resWhat"></p>
-        <p class="test__score" id="resScore"></p>
-        <ol class="test__blocks" id="resBlocks"></ol>
-        <p class="test__rec" id="resRec"></p>
-        <div class="done__actions">
-          <a class="btn" href="#formulario" id="resCta">Quiero mi primera clase gratis</a>
-          <button class="linkish" type="button" id="resReview" aria-expanded="false" aria-controls="resList">Ver mis respuestas</button>
-          <button class="linkish" type="button" id="resAgain">Hacer el test de nuevo</button>
+        <p class="test__animo" id="resAnimo"></p>
+
+        <div class="test__reco">
+          <p class="eyebrow">Tu curso recomendado</p>
+          <p class="test__rec" id="resRec"></p>
+          <div id="resCurso"></div>
         </div>
-        <ol class="test__review" id="resList" hidden></ol>
+
+        <div class="aviso test__msg">
+          <p><strong>¿Preferís clases en vivo, o tenés alguna duda?</strong> Dejale un mensaje a Tati con tu resultado.</p>
+          <a class="btn btn--ghost" href="#formulario" id="resCta">Dejar un mensaje</a>
+        </div>
+
+        <div class="test__detalle">
+          <p class="eyebrow">Tu detalle</p>
+          <p class="test__score" id="resScore"></p>
+          <ol class="test__blocks" id="resBlocks"></ol>
+          <div class="done__actions">
+            <button class="linkish" type="button" id="resReview" aria-expanded="false" aria-controls="resList">Ver mis respuestas</button>
+            <a class="linkish" href="#cursos">Ver los tres cursos</a>
+            <button class="linkish" type="button" id="resAgain">Hacer el test de nuevo</button>
+          </div>
+          <ol class="test__review" id="resList" hidden></ol>
+        </div>
       </div>
 
     </div>
   </section>
 
+  <section class="wrap" id="cursos">
+    <div class="sec-head col">
+      <p class="eyebrow">Cursos grabados · A tu ritmo</p>
+      <h2>Un curso completo por lo que salen unos viajes en colectivo.</h2>
+      <p class="lede">Tres cursos grabados por Tati, uno para cada etapa. Clases cortas para ver cuando quieras, desde el celular o la compu. ¿No sabés cuál es el tuyo? <a href="#test">Hacé el test de nivel</a>.</p>
+    </div>
+    <div class="cursos" id="cursosGrid"></div>
+  </section>
+
   <svg class="band" data-tiles aria-hidden="true"></svg>
 
   <section class="wrap">
-    <svg class="mancha\" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg class="mancha" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <path d="M44 21C82 2 141 8 168 39c27 31 22 83-3 115-25 32-75 43-110 24C20 159 2 116 8 78 14 40 20 33 44 21Z" fill="currentColor"/>
     </svg>
     <div class="about">
@@ -828,7 +889,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
 
 </main>
 
-<a class="cta-fija" id="ctaFija" href="#formulario">Quiero destrabar mi portugués</a>
+<a class="cta-fija" id="ctaFija" href="#test">Hacé el test de nivel gratis · 5 min</a>
 
 <footer class="foot">
   <div class="wrap foot__in">
@@ -866,6 +927,71 @@ const CAMPOS = {
   formato:     "entry.676231332",
   intentos:    "entry.451366404",
   origen:      "entry.1497586994"
+};
+
+/* 3) CURSOS GRABADOS — nombre, precios, link de pago y módulos.
+      · antes: el precio normal, que se muestra tachado.
+      · ahora: el precio de lanzamiento.
+      · checkout: el link de pago de la plataforma (Hotmart, Mercado Pago,
+        etc.). Mientras esté vacío, el botón lleva al formulario y Tati
+        manda el link de pago a mano.
+   BOLETO es el boleto mínimo de colectivo, para la comparación
+   "lo que salen N boletos". En CABA, diciembre 2026: unos $997. */
+
+const BOLETO = 1000;
+
+const CURSOS = {
+  inicial: {
+    nombre: "Portugués Inicial",
+    niveles: "Niveles 01 y 02",
+    lema: "Del cero absoluto a tu primera conversación.",
+    antes: 14900, ahora: 3990, clases: 32,
+    checkout: "",
+    modulos: [
+      ["Los sonidos que el español no tiene", "Nasales, ç, rr aspirada y vocales abiertas, desde el primer día."],
+      ["Presentarte sin trabarte", "Ser y estar, números, edad, de dónde sos y a qué te dedicás."],
+      ["Tu día a día", "Los verbos más usados en presente, la rutina y las horas."],
+      ["Comer, pedir y pagar", "Bar, restaurante, supermercado y el «quanto custa?»."],
+      ["Moverte por la ciudad", "Direcciones, transporte y las contracciones: no, na, do, da."],
+      ["Contar lo que pasó", "El pretérito para hablar de ayer, del finde y de tus viajes."],
+      ["Falsos amigos", "Las palabras que parecen español y te hacen quedar mal."],
+      ["Tu primer viaje a Brasil", "Hotel, farmacia, emergencias y charlas cortas con desconocidos."]
+    ]
+  },
+  intermedio: {
+    nombre: "Portugués Intermedio",
+    niveles: "Nivel 03",
+    lema: "Del portuñol a la conversación de verdad.",
+    antes: 18900, ahora: 4990, clases: 32,
+    checkout: "",
+    modulos: [
+      ["El portugués de la calle", "Tá, cê, pra, né: cómo habla de verdad un brasileño."],
+      ["Pasado sin dudas", "Pretérito perfeito e imperfeito: cuándo va cada uno."],
+      ["Planes y futuro", "Ir + infinitivo y el futuro del subjuntivo: «quando você tiver»."],
+      ["Subjuntivo sin miedo", "Deseos, dudas y condiciones: «se eu tivesse», «embora», «quem dera»."],
+      ["Opinar y discutir", "Dar tu opinión, estar de acuerdo y contradecir con elegancia."],
+      ["Expresiones de todos los días", "Las frases hechas que usan todos y no vienen en el manual."],
+      ["Entrenar el oído", "Series, música y podcasts brasileños, con guía para entenderlos."],
+      ["Pronunciación fina", "Lo que todavía delata al hispanohablante, y cómo corregirlo."]
+    ]
+  },
+  profesional: {
+    nombre: "Portugués Profesional",
+    niveles: "Niveles 04 y 05",
+    lema: "Portugués para trabajar, negociar y presentar.",
+    antes: 24900, ahora: 5990, clases: 32,
+    checkout: "",
+    modulos: [
+      ["Mails y mensajes de trabajo", "Las fórmulas que usan los brasileños: «segue em anexo», «fico no aguardo»."],
+      ["Reuniones y videollamadas", "Abrir, pedir la palabra, interrumpir con cortesía y cerrar acuerdos."],
+      ["Presentaciones", "Armar y dar una presentación clara, con el vocabulario justo."],
+      ["Negociar y dar feedback", "Ser directo sin sonar brusco: el registro brasileño en el trabajo."],
+      ["Estructuras avanzadas", "Infinitivo personal, subjuntivo y conectores para escribir bien."],
+      ["Entrevistas laborales", "Hablar de tu experiencia y responder las preguntas difíciles."],
+      ["Vocabulario por área", "Negocios, tecnología, salud y comercio: lo que vas a necesitar."],
+      ["Cultura laboral brasileña", "Jerarquías, horarios, humor y lo que conviene no decir."]
+    ]
+  }
 };
 
 /* ════════════════════════════════════════════════════════════════ */
@@ -1080,9 +1206,11 @@ document.getElementById("backBtn").addEventListener("click", () => {
   const seccion = document.getElementById("formulario");
   if (!barra || !hero || !seccion || !("IntersectionObserver" in window)) return;
 
-  let heroFuera = false, formALaVista = false, testALaVista = false;
+  let heroFuera = false, formALaVista = false, testALaVista = false, cursosALaVista = false;
+  const testRes = document.getElementById("testRes");
   const actualizar = () => {
-    barra.classList.toggle("is-on", heroFuera && !formALaVista && !testALaVista && !done.classList.contains("is-on"));
+    barra.classList.toggle("is-on", heroFuera && !formALaVista && !testALaVista && !cursosALaVista &&
+      !done.classList.contains("is-on") && !(testRes && !testRes.hidden));
   };
   new IntersectionObserver(([e]) => { heroFuera = !e.isIntersecting; actualizar(); },
     {rootMargin: "-80px 0px 0px 0px"}).observe(hero);
@@ -1091,9 +1219,82 @@ document.getElementById("backBtn").addEventListener("click", () => {
   const test = document.getElementById("test");
   if (test) new IntersectionObserver(([e]) => { testALaVista = e.isIntersecting; actualizar(); })
     .observe(test);
+  const cursos = document.getElementById("cursos");
+  if (cursos) new IntersectionObserver(([e]) => { cursosALaVista = e.isIntersecting; actualizar(); })
+    .observe(cursos);
 
   form.addEventListener("submit", () => setTimeout(actualizar, 0));
 })();
+
+/* --- cursos grabados ---
+   Las tarjetas se arman desde CURSOS (arriba de todo), así el precio,
+   el link de pago y los módulos se cambian en un solo lugar. */
+const pesos = n => "$" + Math.round(n).toLocaleString("es-AR");
+const BUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="18" height="16" rx="3" fill="currentColor"/><rect x="5.5" y="5.5" width="13" height="5.5" rx="1" fill="#fff"/><rect x="6" y="13.5" width="3" height="1.8" rx=".9" fill="#fff"/><rect x="15" y="13.5" width="3" height="1.8" rx=".9" fill="#fff"/><circle cx="7.5" cy="20" r="2" fill="currentColor"/><circle cx="16.5" cy="20" r="2" fill="currentColor"/></svg>';
+let resumenTest = "";
+
+function tarjetaCurso(clave, op){
+  const c = CURSOS[clave];
+  const boletos = Math.max(1, Math.round(c.ahora / BOLETO));
+  const art = document.createElement("article");
+  art.className = "card curso" + (op && op.reco ? " card--lead" : "");
+  art.dataset.curso = clave;
+  const boton = c.checkout
+    ? '<a class="btn btn--lg" href="' + c.checkout + '" target="_blank" rel="noopener">Comprar ahora</a>' +
+      '<p class="note">Pagás online y recibís el acceso a las clases por mail.</p>'
+    : '<button class="btn btn--lg" type="button" data-comprar="' + clave + '">Quiero este curso</button>' +
+      '<p class="note">Dejás tus datos y Tati te manda el link de pago y el acceso.</p>';
+  art.innerHTML =
+    '<p class="card__tag">' + c.niveles + ' · Curso grabado</p>' +
+    '<h3>' + c.nombre + '</h3>' +
+    '<p>' + c.lema + '</p>' +
+    '<ul class="curso__datos"><li>' + c.modulos.length + ' módulos</li><li>' + c.clases + ' clases cortas</li><li>A tu ritmo</li></ul>' +
+    '<div class="precio">' +
+      '<p class="curso__promo">Precio de lanzamiento</p>' +
+      '<p class="precio__linea"><span class="precio__antes">' + pesos(c.antes) + '</span>' +
+      '<span class="precio__ahora">' + pesos(c.ahora) + '</span><span class="precio__mes">pago único</span></p>' +
+      '<p class="curso__boleto">' + BUS + '<span>Lo que salen <strong>' + boletos + ' boletos de colectivo</strong>.</span></p>' +
+    '</div>' +
+    '<details class="curso__mods"' + (op && op.abierto ? " open" : "") + '><summary>Ver los ' + c.modulos.length + ' módulos</summary><ol>' +
+      c.modulos.map(m => '<li><strong>' + m[0] + '</strong><span>' + m[1] + '</span></li>').join("") +
+    '</ol></details>' +
+    '<div class="card__foot">' + boton + '</div>';
+  return art;
+}
+
+(function pintarCursos(){
+  const grid = document.getElementById("cursosGrid");
+  if (!grid) return;
+  Object.keys(CURSOS).forEach(k => grid.appendChild(tarjetaCurso(k)));
+})();
+
+/* Deja escrito en el campo libre del formulario el resultado del test y el
+   curso elegido. Así le llegan a Tati con el resto (planilla y WhatsApp). */
+function anotarEnMensaje(lineas){
+  const campo = document.getElementById("intentos");
+  if (!campo) return;
+  const resto = campo.value.replace(/^(Test de nivel|Curso elegido):.*$/gm, "").trim();
+  campo.value = lineas.filter(Boolean).join("\n") + (resto ? "\n\n" + resto : "");
+}
+
+function irAlFormulario(){
+  const f = document.getElementById("formulario");
+  f.scrollIntoView({behavior: "smooth", block: "start"});
+  const nombre = document.getElementById("nome");
+  if (nombre && !nombre.value) setTimeout(() => nombre.focus({preventScroll: true}), 450);
+}
+
+/* Sin link de pago cargado, "Quiero este curso" lleva al formulario con el
+   curso ya anotado y el formato "curso grabado" ya marcado. */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-comprar]");
+  if (!b) return;
+  const c = CURSOS[b.dataset.comprar];
+  anotarEnMensaje([resumenTest, "Curso elegido: " + c.nombre + " (" + pesos(c.ahora) + ", precio de lanzamiento)."]);
+  const grabado = document.querySelector('input[name="formato"][value^="Un curso grabado"]');
+  if (grabado){ grabado.checked = true; document.getElementById("q5").classList.remove("is-bad"); }
+  irAlFormulario();
+});
 
 /* --- test de nivel ---
    20 preguntas en 5 bloques de 4, uno por cada escalón de "Niveles".
@@ -1101,16 +1302,18 @@ document.getElementById("backBtn").addEventListener("click", () => {
    (en pantalla se mezclan). Para cambiar una pregunta, editá esta tabla. */
 const TEST_NIVELES = [
   ["Arrancás de cero", "Presentarte, pedir en un bar, sobrevivir un fin de semana en Río sin hacer señas.",
-   "Arrancar de cero es lo más fácil: no hay vicios que desarmar. En clases particulares armamos un plan a tu medida y en la primera clase ya salís diciendo algo."],
+   "Arrancar de cero es el mejor punto de partida: no hay vicios que desarmar. El curso Inicial te lleva de los primeros sonidos a tu primera conversación."],
   ["Te soltás", "Contar tu rutina, resolver un hotel o una farmacia, entender indicaciones en la calle.",
-   "Ya tenés la base. Lo que sigue es ordenar lo que sabés y empezar a hablar sin traducir del español: clases particulares, con foco en tu objetivo."],
+   "Ya tenés una base, con algunos agujeros: el pasado, las contracciones, los falsos amigos. El curso Inicial los tapa en orden, sin aburrirte con lo que ya sabés."],
   ["Conversás", "Sostener una charla larga, opinar, ver series brasileñas sin depender de los subtítulos.",
-   "Ya podés sostener una charla. Lo que te falta es kilometraje hablando: la conversación en grupo es justo para eso, y si tenés una fecha, el intensivo."],
+   "Ya te defendés. Lo que falta es entender a un brasileño hablando rápido y perderle el miedo al subjuntivo: justo lo que trabaja el curso Intermedio."],
   ["Trabajás en portugués", "Reuniones, mails, presentaciones y discusiones técnicas sin buscar las palabras.",
-   "Lo tuyo ya es pulir: el subjuntivo, el registro formal, la pronunciación fina. Clases particulares con material de tu trabajo, o el intensivo si hay una fecha."],
+   "Te manejás bien. El salto ahora es usar el portugués para trabajar: mails, reuniones, presentaciones. Para eso está el curso Profesional."],
   ["Hablás natural", "Chistes, ironía, cambiar de registro. Ya nadie te pregunta de dónde sos.",
-   "Estás muy arriba. La conversación en grupo te sirve para mantenerlo vivo, y en particulares trabajamos los detalles que todavía delatan el español."]
+   "Estás muy arriba. El curso Profesional te da el registro formal y los detalles finos que todavía delatan al hispanohablante."]
 ];
+/* Qué curso se recomienda para cada nivel del test (01 a 05). */
+const CURSO_POR_NIVEL = ["inicial", "inicial", "intermedio", "profesional", "profesional"];
 
 const TEST_PREGUNTAS = [
   /* ---- 01 ---- */
@@ -1184,6 +1387,16 @@ const TEST_PREGUNTAS = [
    w: "«Ficar frio» es mantener la calma, y «dar certo» es salir bien. Si lo entendiste sin pensarlo, ya estás pensando en portugués."}
 ];
 
+/* Una frase de aliento según cuántas acertó. Nadie se va del test
+   sintiéndose mal: el que no sabe nada es el que más rápido avanza. */
+function animo(aciertos, total){
+  if (aciertos <= 4) return "¡Gracias por animarte! Que casi nada te haya salido es una buena noticia: no hay vicios que desarmar, y en pocas semanas vas a notar la diferencia.";
+  if (aciertos <= 9) return "Sabés más de lo que creías. Con un orden claro, eso que ya tenés se convierte rápido en conversación.";
+  if (aciertos <= 14) return "¡Muy bien! Entendés mucho más que la mayoría. Lo que falta es pasar de entender a hablar sin pensar.";
+  if (aciertos < total) return "¡Excelente! Estás en la parte del camino donde cada detalle cuenta.";
+  return "¡" + total + " de " + total + "! Pocos llegan acá. Lo que queda es pulir lo que ya es muy bueno.";
+}
+
 (function testNivel(){
   const NO_SE = -1;
   const POR_BLOQUE = 4;
@@ -1195,7 +1408,7 @@ const TEST_PREGUNTAS = [
   const prev = $("testPrev"), next = $("testNext");
   const dos = n => String(n).padStart(2, "0");
 
-  let orden = [], resp = [], i = 0, resumen = "";
+  let orden = [], resp = [], i = 0, porPuntero = false, avance = 0;
 
   const mezclar = n => {
     const a = Array.from({length: n}, (_, k) => k);
@@ -1251,6 +1464,19 @@ const TEST_PREGUNTAS = [
     traerALaVista(run);
   }
 
+  function avanzar(){
+    clearTimeout(avance);
+    if (resp[i] === null) return;
+    if (i < total - 1){
+      i++;
+      pintar();
+      qEl.focus({preventScroll: true});
+      traerALaVista(run);
+    } else {
+      resultado();
+    }
+  }
+
   function resultado(){
     const ok = resp.map(r => r === 0);
     const bloques = TEST_NIVELES.map((_, b) =>
@@ -1262,12 +1488,20 @@ const TEST_PREGUNTAS = [
     const nivel = Math.min(TEST_NIVELES.length, aprobados + 1);
     const n = TEST_NIVELES[nivel - 1];
     const aciertos = ok.filter(Boolean).length;
+    const clave = CURSO_POR_NIVEL[nivel - 1];
 
+    $("testFill").style.width = "100%";
     $("resCode").textContent = "Nivel " + dos(nivel);
     $("resName").textContent = n[0];
     $("resWhat").textContent = n[1];
+    $("resAnimo").textContent = animo(aciertos, total);
     $("resScore").textContent = aciertos + " de " + total + " respuestas correctas.";
     $("resRec").textContent = n[2];
+    $("resCurso").replaceChildren(tarjetaCurso(clave, {reco: true}));
+
+    /* En la sección de cursos también se marca el recomendado. */
+    document.querySelectorAll("#cursosGrid .curso").forEach(card =>
+      card.classList.toggle("card--lead", card.dataset.curso === clave));
 
     const lista = $("resBlocks");
     lista.textContent = "";
@@ -1314,7 +1548,7 @@ const TEST_PREGUNTAS = [
     $("resReview").textContent = "Ver mis respuestas";
     $("resReview").setAttribute("aria-expanded", "false");
 
-    resumen = "Test de nivel: Nivel " + dos(nivel) + " (" + n[0] + "), " + aciertos + "/" + total + " correctas.";
+    resumenTest = "Test de nivel: Nivel " + dos(nivel) + " (" + n[0] + "), " + aciertos + "/" + total + " correctas.";
 
     run.hidden = true;
     res.hidden = false;
@@ -1322,22 +1556,23 @@ const TEST_PREGUNTAS = [
     traerALaVista(res);
   }
 
+  /* Con el dedo o el mouse, elegir una opción ya pasa a la siguiente: el
+     test se hace en un par de minutos. Con teclado (flechas) no, porque
+     las flechas recorren las opciones; ahí se usa "Siguiente". */
+  opts.addEventListener("pointerdown", () => { porPuntero = true; });
+  opts.addEventListener("keydown", () => { porPuntero = false; });
   opts.addEventListener("change", e => {
     resp[i] = Number(e.target.value);
     next.disabled = false;
-  });
-  next.addEventListener("click", () => {
-    if (resp[i] === null) return;
-    if (i < total - 1){
-      i++;
-      pintar();
-      qEl.focus({preventScroll: true});
-      traerALaVista(run);
-    } else {
-      resultado();
+    if (porPuntero){
+      porPuntero = false;
+      clearTimeout(avance);
+      avance = setTimeout(avanzar, 320);
     }
   });
+  next.addEventListener("click", avanzar);
   prev.addEventListener("click", () => {
+    clearTimeout(avance);
     if (i === 0) return;
     i--;
     pintar();
@@ -1351,14 +1586,10 @@ const TEST_PREGUNTAS = [
     ev.currentTarget.textContent = lista.hidden ? "Ver mis respuestas" : "Ocultar mis respuestas";
     ev.currentTarget.setAttribute("aria-expanded", String(!lista.hidden));
   });
-
-  /* Al ir al formulario, el resultado queda escrito en el campo libre: así
-     le llega a Tati con el resto de las respuestas (planilla y WhatsApp). */
-  $("resCta").addEventListener("click", () => {
-    const campo = document.getElementById("intentos");
-    if (!campo || !resumen) return;
-    const previo = campo.value.replace(/^Test de nivel:.*(\n\n)?/, "");
-    campo.value = resumen + (previo ? "\n\n" + previo : "");
+  $("resCta").addEventListener("click", ev => {
+    ev.preventDefault();
+    anotarEnMensaje([resumenTest]);
+    irAlFormulario();
   });
 })();
 
