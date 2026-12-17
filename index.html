@@ -506,28 +506,6 @@ section:has(> .mancha){position:relative;overflow:hidden}
   .test__dice-res img{width:64px;height:64px}
 }
 
-/* ---------- ventanita de contacto ---------- */
-.contacto{border:0;padding:0;border-radius:8px;background:var(--surface);color:var(--ink);
-  width:min(460px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;
-  box-shadow:0 30px 70px -20px rgba(23,38,31,.55)}
-.contacto::backdrop{background:rgba(23,38,31,.55)}
-.contacto__in{position:relative;padding:clamp(1.3rem,4vw,2rem)}
-.contacto__x{position:absolute;top:.4rem;right:.5rem;background:none;border:0;cursor:pointer;
-  font-size:1.9rem;line-height:1;color:var(--ink-2);padding:.3rem .55rem}
-.contacto h2{font-size:var(--step-2);margin:.6rem 2rem .4rem 0}
-.contacto__lede{color:var(--ink-2);font-size:var(--step-0)}
-.campo{display:grid;gap:.35rem;margin-top:1rem;font-size:var(--step--1);font-weight:600;color:var(--ink)}
-.campo em{font-weight:400;font-style:normal;color:var(--ink-2)}
-.contacto .txt{font-size:var(--step-0);background:var(--surface)}
-.contacto .txta{min-height:5rem;background:var(--surface)}
-.contacto .err{margin-left:0}
-.contacto .err.is-on{display:block}
-.contacto .btn--lg{width:100%;margin-top:1.3rem;text-align:center}
-.contacto .note{margin-top:.7rem}
-.contacto__ok{display:grid;justify-items:center;text-align:center;gap:.8rem;padding-block:.5rem}
-.contacto__ok img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px var(--amarillo)}
-.contacto__ok h2{margin:0}
-.contacto__ok p{color:var(--ink-2)}
 
 .foot{border-top:1px solid var(--line);padding-block:2.5rem 3.5rem}
 .foot__in{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
@@ -612,8 +590,8 @@ section:has(> .mancha){position:relative;overflow:hidden}
             </div>
 
             <div class="aviso test__msg">
-              <p><strong>¿Preferís clases en vivo, o tenés alguna duda?</strong> Dejale un mensaje a Tati con tu resultado.</p>
-              <button class="btn btn--ghost" type="button" data-contacto>Dejar un mensaje</button>
+              <p><strong>¿Preferís clases en vivo, o tenés alguna duda?</strong> Escribile a Tati por WhatsApp con tu resultado.</p>
+              <button class="btn btn--ghost" type="button" data-contacto>Escribirle por WhatsApp</button>
             </div>
 
             <div class="test__detalle">
@@ -816,31 +794,6 @@ section:has(> .mancha){position:relative;overflow:hidden}
 
 </main>
 
-<dialog class="contacto" id="contacto" aria-labelledby="contactoTitulo">
-  <div class="contacto__in">
-    <form method="dialog"><button class="contacto__x" aria-label="Cerrar">×</button></form>
-    <div id="contactoForm">
-      <p class="br-note" id="contactoEtiqueta">Sin compromiso</p>
-      <h2 id="contactoTitulo">Dejale un mensaje a Tati</h2>
-      <p class="contacto__lede" id="contactoLede">Te responde por WhatsApp en menos de 24 horas.</p>
-      <form id="contactoF" novalidate>
-        <label class="campo"><span>Tu nombre</span><input class="txt" id="cNombre" autocomplete="name" placeholder="Nombre y apellido"></label>
-        <label class="campo"><span>Tu WhatsApp</span><input class="txt" id="cWhats" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345 6789"></label>
-        <label class="campo"><span>Mensaje <em>(opcional)</em></span><textarea class="txta" id="cMensaje" rows="3" placeholder="Lo que quieras contarle a Tati"></textarea></label>
-        <p class="err" id="cErr" role="alert"></p>
-        <button class="btn btn--lg" type="submit" id="cEnviar">Enviar mensaje</button>
-        <p class="note">Tus datos se usan solo para responderte.</p>
-      </form>
-    </div>
-    <div class="contacto__ok" id="contactoOk" hidden>
-      <img src="data:image/webp;base64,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" alt="" width="96" height="96">
-      <h2 id="okTitulo">¡Gracias!</h2>
-      <p id="okTexto"></p>
-      <a class="btn btn--wa" id="okWa" href="#" target="_blank" rel="noopener" hidden>Escribirle ahora por WhatsApp</a>
-      <button class="linkish" type="button" id="okCerrar">Cerrar</button>
-    </div>
-  </div>
-</dialog>
 
 <a class="cta-fija" id="ctaFija" href="#test">Hacé el test de nivel gratis · 5 min</a>
 
@@ -859,37 +812,19 @@ section:has(> .mancha){position:relative;overflow:hidden}
       Argentina: 54 + 9 + característica sin el 15 + número.
       Ej: "5491145678901"
 
-   2) FORM_ID — el identificador del Google Form que recibe las respuestas
-      por detrás. Ya está cargado. Solo hay que tocarlo si algún día se
-      crea un formulario nuevo. Ver INSTRUCCIONES-PLANILLA.md.
-
-   Cada una funciona por separado. Con el formulario de Google conectado,
-   cada contacto que se deja en la página queda en la planilla. */
+   Mientras no haya link de Hotmart, "Quiero este curso", "Reservar mi
+   clase gratis" y "Dejar un mensaje" abren WhatsApp con un mensaje ya
+   escrito para Tati. Sin número cargado, esos botones no funcionan. */
 
 const WHATSAPP = "";
-const FORM_ID = "1FAIpQLScb7fXvG0T4Hki4KIwVY6j_AbPVwWMQan0KHm6PXzzDdZ-X-Q";
-
-/* Cada pregunta del Google Form tiene un identificador propio. Salen del
-   "vínculo prerrellenado" que da el formulario. Si se agregan o cambian
-   preguntas, hay que actualizar esta tabla. */
-const CAMPOS = {
-  nome:        "entry.696203824",
-  objetivo:    "entry.54970959",
-  dificuldade: "entry.788158742",
-  experiencia: "entry.842896466",
-  formato:     "entry.676231332",
-  intentos:    "entry.451366404",
-  origen:      "entry.1497586994"
-};
-
 /* 3) CURSOS GRABADOS — nombre, precios, link de pago y módulos.
       · antes: el precio normal, que se muestra tachado.
       · ahora: el precio de lanzamiento.
       · checkout: el link de la página de pago de Hotmart del curso
         (Productos → el curso → Links → "Página de pago", algo como
         "https://pay.hotmart.com/A12345678B"). Mientras esté vacío, el
-        botón abre la ventanita de contacto y Tati manda el link de pago
-        a mano.
+        botón abre WhatsApp con un mensaje para Tati con el curso y
+        el precio de la promoción.
         La página le agrega sola "?sck=..." al link, para que en Hotmart
         (Informes → origen de las ventas) se vea si la venta vino del test
         y con qué nivel, o de la sección de cursos.
@@ -954,33 +889,8 @@ const CURSOS = {
   }
 };
 
-/* Respuestas fijas para las preguntas del Google Form que la ventanita de
-   contacto no pregunta. Si alguna es obligatoria en el formulario, sin un
-   valor acá Google descartaría el envío. */
-const CAMPOS_FIJOS = {};
-
 /* ════════════════════════════════════════════════════════════════ */
 
-const HAY_WHATSAPP = /^[0-9]{10,15}$/.test(WHATSAPP);
-const HAY_FORM = /^1FAIpQL/.test(FORM_ID);
-
-/* Manda la respuesta al Google Form, que la escribe en la planilla.
-   Va en segundo plano: la persona no ve el formulario de Google ni sale
-   de la página. Nunca lanza; si falla, quedan el botón de WhatsApp y el
-   de copiar. */
-function guardarEnPlanilla(datos){
-  if (!HAY_FORM) return Promise.resolve(false);
-  const cuerpo = new URLSearchParams();
-  Object.keys(CAMPOS).forEach(clave => {
-    if (CAMPOS[clave] && datos[clave]) cuerpo.append(CAMPOS[clave], datos[clave]);
-  });
-  return fetch("https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse", {
-    method: "POST",
-    mode: "no-cors",   /* Google no habilita lectura de la respuesta */
-    body: cuerpo,
-    keepalive: true
-  }).then(() => true).catch(() => false);
-}
 
 /* --- bandas de azulejos --- */
 (function tiles(){
@@ -1038,7 +948,7 @@ function tarjetaCurso(clave, op){
     ? '<a class="btn btn--lg" href="' + link + '" target="_blank" rel="noopener">Comprar ahora</a>' +
       '<p class="note">Pago seguro con Hotmart. El acceso a las clases te llega por mail.</p>'
     : '<button class="btn btn--lg" type="button" data-comprar="' + clave + '">Quiero este curso</button>' +
-      '<p class="note">Dejás tus datos y Tati te manda el link de pago y el acceso.</p>';
+      '<p class="note">Le escribís a Tati por WhatsApp y te manda el link de pago y el acceso.</p>';
   art.innerHTML =
     '<p class="card__tag">' + c.niveles + ' · Curso grabado</p>' +
     '<h3>' + c.nombre + '</h3>' +
@@ -1326,7 +1236,7 @@ function animo(aciertos, total){
     $("resReview").textContent = "Ver mis respuestas";
     $("resReview").setAttribute("aria-expanded", "false");
 
-    resumenTest = "Test de nivel: Nivel " + dos(nivel) + " (" + n[0] + "), " + aciertos + "/" + total + " correctas.";
+    resumenTest = "Hice el test de nivel y me dio Nivel " + dos(nivel) + " (" + n[0] + ").";
 
     run.hidden = true;
     if (cab) cab.hidden = true;
@@ -1369,103 +1279,33 @@ function animo(aciertos, total){
   empezar(false);
 })();
 
-/* --- contacto ---
-   Una ventanita en lugar del formulario largo: nombre y WhatsApp, y listo.
-   Se abre desde "Quiero este curso" (mientras no haya link de pago),
-   desde "Reservar mi clase gratis" y desde "Dejar un mensaje". Lo que se
-   manda llega a la misma planilla que antes, con el resultado del test. */
-(function contacto(){
-  const $ = id => document.getElementById(id);
-  const dlg = $("contacto");
-  if (!dlg || typeof dlg.showModal !== "function") return;
-  const f = $("contactoF"), err = $("cErr"), enviar = $("cEnviar");
-  f.addEventListener("input", () => { err.textContent = ""; });
-  const nombre = $("cNombre"), whats = $("cWhats"), mensaje = $("cMensaje");
-  let curso = null, motivo = "";
-
-  function abrir(op){
-    curso = op.curso || null;
-    const c = curso && CURSOS[curso];
-    $("contactoEtiqueta").textContent = c ? "Precio de lanzamiento: " + pesos(c.ahora)
-      : op.clase ? "Primera clase gratis" : "Sin compromiso";
-    $("contactoTitulo").textContent = c ? "Quiero el curso " + c.nombre.replace(/^Portugués /, "")
-      : op.clase ? "Reservá tu primera clase gratis" : "Dejale un mensaje a Tati";
-    $("contactoLede").textContent = c
-      ? "Dejá tu nombre y tu WhatsApp: Tati te manda el link de pago y el acceso a las clases."
-      : op.clase ? "Dejá tu nombre y tu WhatsApp y Tati te escribe para coordinar el día y la hora."
-      : "Te responde por WhatsApp en menos de 24 horas.";
-    motivo = c ? "Curso elegido: " + c.nombre + " (" + pesos(c.ahora) + ", precio de lanzamiento)."
-      : op.clase ? "Quiere reservar la primera clase gratis en vivo." : "";
-    enviar.textContent = c ? "Quiero este curso" : op.clase ? "Reservar mi clase" : "Enviar mensaje";
-    enviar.disabled = false;
-    err.classList.remove("is-on");
-    $("contactoForm").hidden = false;
-    $("contactoOk").hidden = true;
-    dlg.showModal();
-    (nombre.value ? whats : nombre).focus();
-  }
-
-  document.addEventListener("click", ev => {
-    const comprar = ev.target.closest("[data-comprar]");
-    const otro = ev.target.closest("[data-contacto]");
-    if (comprar) abrir({curso: comprar.dataset.comprar});
-    else if (otro) abrir({clase: otro.dataset.contacto === "clase"});
-  });
-
-  /* Tocar fuera de la ventanita la cierra. */
-  dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
-
-  f.addEventListener("submit", ev => {
-    ev.preventDefault();
-    const n = nombre.value.trim();
-    const w = whats.value.trim();
-    if (!n || w.replace(/\D/g, "").length < 8){
-      err.textContent = !n ? "Escribí tu nombre, por favor." : "Revisá el WhatsApp: tiene que tener al menos 8 números.";
-      err.classList.add("is-on");
-      (!n ? nombre : whats).focus();
-      return;
+/* --- WhatsApp ---
+   "Quiero este curso" (mientras no haya link de Hotmart), "Reservar mi
+   clase gratis" y "Dejar un mensaje" abren WhatsApp con el mensaje ya
+   escrito: la persona solo aprieta enviar. */
+(function whatsapp(){
+  function texto(el){
+    const clave = el.dataset.comprar;
+    const c = clave && CURSOS[clave];
+    const lineas = ["¡Hola Tati!"];
+    if (c){
+      lineas.push("Estoy interesado/a en el curso " + c.nombre +
+        " y quiero aprovechar la promoción de " + pesos(c.ahora) + ".");
+      if (resumenTest) lineas.push(resumenTest);
+    } else if (el.dataset.contacto === "clase"){
+      lineas.push("Quiero reservar mi primera clase en vivo gratis.");
+      if (resumenTest) lineas.push(resumenTest);
+    } else {
+      if (resumenTest) lineas.push(resumenTest);
+      lineas.push("Tengo una consulta: ");
     }
-    err.classList.remove("is-on");
-    enviar.disabled = true;
-    const textoBoton = enviar.textContent;
-    enviar.textContent = "Enviando…";
-
-    const m = mensaje.value.trim();
-    const lineas = [resumenTest, motivo, "WhatsApp: " + w, m ? "Mensaje: " + m : ""].filter(Boolean);
-    const datos = Object.assign({}, CAMPOS_FIJOS, {
-      nome: n,
-      intentos: lineas.join("\n"),
-      /* Recortado a propósito: con keepalive el cuerpo del envío no puede
-         superar los 64 KB, y una dirección larga sola puede pasarse. */
-      origen: (location.origin + location.pathname).slice(0, 200)
-    });
-    if (curso) datos.formato = "Un curso grabado con acompañamiento práctico";
-
-    guardarEnPlanilla(datos).then(ok => {
-      enviar.disabled = false;
-      enviar.textContent = textoBoton;
-      if (!ok){
-        err.textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo.";
-        err.classList.add("is-on");
-        return;
-      }
-      $("okTitulo").textContent = "¡Gracias, " + n.split(" ")[0] + "!";
-      $("okTexto").textContent = curso
-        ? "Tati recibió tu pedido y te escribe por WhatsApp con el link de pago en menos de 24 horas."
-        : "Tati recibió tu mensaje y te escribe por WhatsApp en menos de 24 horas.";
-      const wa = $("okWa");
-      if (HAY_WHATSAPP){
-        wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola Tati! Soy " + n + ".\n" + lineas.join("\n"));
-        wa.hidden = false;
-      } else {
-        wa.hidden = true;
-      }
-      $("contactoForm").hidden = true;
-      $("contactoOk").hidden = false;
-      $("okCerrar").focus();
-    });
+    return lineas.join("\n");
+  }
+  document.addEventListener("click", ev => {
+    const el = ev.target.closest("[data-comprar], [data-contacto]");
+    if (!el) return;
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto(el)), "_blank", "noopener");
   });
-  $("okCerrar").addEventListener("click", () => dlg.close());
 })();
 
 /* El botón fijo de celular lleva al test. Aparece cuando la persona ya
