@@ -481,8 +481,6 @@ section:has(> .mancha){position:relative;overflow:hidden}
   background:var(--celeste-suave);border-radius:16px 16px 16px 2px;padding:1rem 1.2rem;margin-top:1.2rem}
 .test__reco{margin-top:2rem;display:grid;gap:.8rem}
 .test__reco .test__rec{margin-bottom:.4rem}
-.test__msg{margin-top:1.75rem;margin-bottom:0}
-.test__msg .btn{padding:.6rem 1.1rem;font-size:var(--step--1)}
 .test__detalle{margin-top:2.25rem}
 
 /* ---------- test en el hero, con la Tati de caricatura ---------- */
@@ -587,11 +585,6 @@ section:has(> .mancha){position:relative;overflow:hidden}
               <p class="eyebrow">Tu curso recomendado</p>
               <p class="test__rec" id="resRec"></p>
               <div id="resCurso"></div>
-            </div>
-
-            <div class="aviso test__msg">
-              <p><strong>¿Preferís clases en vivo, o tenés alguna duda?</strong> Escribile a Tati por WhatsApp con tu resultado.</p>
-              <button class="btn btn--ghost" type="button" data-contacto>Escribirle por WhatsApp</button>
             </div>
 
             <div class="test__detalle">
@@ -947,8 +940,7 @@ function tarjetaCurso(clave, op){
   const boton = c.checkout
     ? '<a class="btn btn--lg" href="' + link + '" target="_blank" rel="noopener">Comprar ahora</a>' +
       '<p class="note">Pago seguro con Hotmart. El acceso a las clases te llega por mail.</p>'
-    : '<button class="btn btn--lg" type="button" data-comprar="' + clave + '">Quiero este curso</button>' +
-      '<p class="note">Le escribís a Tati por WhatsApp y te manda el link de pago y el acceso.</p>';
+    : '<button class="btn btn--lg" type="button" data-comprar="' + clave + '">Quiero este curso</button>';
   art.innerHTML =
     '<p class="card__tag">' + c.niveles + ' · Curso grabado</p>' +
     '<h3>' + c.nombre + '</h3>' +
