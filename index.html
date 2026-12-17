@@ -932,9 +932,13 @@ const CAMPOS = {
 /* 3) CURSOS GRABADOS — nombre, precios, link de pago y módulos.
       · antes: el precio normal, que se muestra tachado.
       · ahora: el precio de lanzamiento.
-      · checkout: el link de pago de la plataforma (Hotmart, Mercado Pago,
-        etc.). Mientras esté vacío, el botón lleva al formulario y Tati
-        manda el link de pago a mano.
+      · checkout: el link de la página de pago de Hotmart del curso
+        (Productos → el curso → Links → "Página de pago", algo como
+        "https://pay.hotmart.com/A12345678B"). Mientras esté vacío, el
+        botón lleva al formulario y Tati manda el link de pago a mano.
+        La página le agrega sola "?sck=..." al link, para que en Hotmart
+        (Informes → origen de las ventas) se vea si la venta vino del test
+        y con qué nivel, o de la sección de cursos.
    BOLETO es el boleto mínimo de colectivo, para la comparación
    "lo que salen N boletos". En CABA, diciembre 2026: unos $997. */
 
@@ -1239,9 +1243,11 @@ function tarjetaCurso(clave, op){
   const art = document.createElement("article");
   art.className = "card curso" + (op && op.reco ? " card--lead" : "");
   art.dataset.curso = clave;
+  const origen = (op && op.origen) || "seccion-cursos";
+  const link = c.checkout ? c.checkout + (c.checkout.indexOf("?") < 0 ? "?" : "&") + "sck=" + encodeURIComponent(origen) : "";
   const boton = c.checkout
-    ? '<a class="btn btn--lg" href="' + c.checkout + '" target="_blank" rel="noopener">Comprar ahora</a>' +
-      '<p class="note">Pagás online y recibís el acceso a las clases por mail.</p>'
+    ? '<a class="btn btn--lg" href="' + link + '" target="_blank" rel="noopener">Comprar ahora</a>' +
+      '<p class="note">Pago seguro con Hotmart. El acceso a las clases te llega por mail.</p>'
     : '<button class="btn btn--lg" type="button" data-comprar="' + clave + '">Quiero este curso</button>' +
       '<p class="note">Dejás tus datos y Tati te manda el link de pago y el acceso.</p>';
   art.innerHTML =
@@ -1497,7 +1503,7 @@ function animo(aciertos, total){
     $("resAnimo").textContent = animo(aciertos, total);
     $("resScore").textContent = aciertos + " de " + total + " respuestas correctas.";
     $("resRec").textContent = n[2];
-    $("resCurso").replaceChildren(tarjetaCurso(clave, {reco: true}));
+    $("resCurso").replaceChildren(tarjetaCurso(clave, {reco: true, origen: "test-nivel-" + dos(nivel)}));
 
     /* En la sección de cursos también se marca el recomendado. */
     document.querySelectorAll("#cursosGrid .curso").forEach(card =>
