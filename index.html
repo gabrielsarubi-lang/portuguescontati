@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Clases de portugués brasileño 100% online y en vivo, con Tati, paulistana radicada en Argentina. Clases particulares y grupos de conversación. Primera clase gratis.">
-<meta name="theme-color" content="#F3F4F0">
+<meta name="theme-color" content="#F2F3EC">
 <style>
   html{color-scheme:light}
   body{margin:0}
@@ -24,35 +24,42 @@
   --subtitulos:"Roboto",Arial,Helvetica,sans-serif;
   --sans:"Roboto",Arial,Helvetica,sans-serif;          /* cuerpo de texto */
 
-  /* ---- Paleta de marca: seis tintas, cada una con su trabajo ---- */
-  --azul-marino:#1E2530;   /* títulos principales            */
-  --azul-royal:#3B629B;    /* destaques y globos de diálogo  */
-  --azul-suave:#DCE3EE;    /* fondo de los globos            */
-  --off-white:#F3F4F0;     /* fondo principal                */
-  --verde-musgo:#2C4A3E;   /* mancha orgánica                */
-  --mostaza:#E5A93B;       /* soles y rostros                */
+  /* ---- Paleta de marca: la del Instagram de Tati ----
+     Brasil y Argentina juntos: el verde y el amarillo de la camiseta,
+     el celeste de la Argentina, el verde musgo de los títulos de los
+     posteos y el fondo crema de las placas. */
+  --verde-brasil:#0E9C5A;  /* verde de las etiquetas: adornos, barras  */
+  --verde:#0B7D47;         /* el mismo verde, un punto más oscuro para
+                              botones, links y texto: el del feed con
+                              letra blanca no llega al contraste mínimo */
+  --verde-musgo:#2F4B3D;   /* títulos, como en los posteos              */
+  --amarillo:#FAD551;      /* camiseta: etiquetas y destaques           */
+  --amarillo-fuerte:#E9B500; /* líneas y la tilde del título           */
+  --celeste:#AAD8F2;       /* celeste argentino: adornos                */
+  --celeste-suave:#E3F2FB; /* globos de diálogo y fondos suaves         */
+  --crema:#F2F3EC;         /* fondo principal                           */
 
-  /* Neutros derivados de la marca: no son tintas nuevas, son el
-     azul marino aclarado para texto secundario y filetes. */
-  --ink:var(--azul-marino);
-  --ink-2:#5C6673;
-  --line:#DDE0DC;
-  --line-strong:#B4BBC5;
-  --paper:var(--off-white);
+  /* Neutros: el verde musgo oscurecido y aclarado, no tintas nuevas. */
+  --ink:#22302A;
+  --ink-2:#566159;
+  --line:#DDE1D8;
+  --line-strong:#B6BEB3;
+  --paper:var(--crema);
   --surface:#FFFFFF;
-  --surface-2:var(--azul-suave);
+  --surface-2:var(--celeste-suave);
 
-  /* La mostaza sobre blanco no llega al contraste mínimo para texto
+  /* El amarillo sobre blanco no llega al contraste mínimo para texto
      chico, así que los errores usan esta versión oscurecida. */
   --alerta:#8F5D0E;
 
-  --cobalt:var(--azul-royal);
-  --cobalt-ink:var(--azul-royal);
-  --cobalt-soft:var(--azul-suave);
-  --mango:var(--mostaza);
-  --btn-bg:var(--azul-royal);
+  /* Nombres que usa el resto de la hoja. */
+  --cobalt:var(--verde);
+  --cobalt-ink:var(--verde);
+  --cobalt-soft:var(--celeste-suave);
+  --mango:var(--amarillo-fuerte);
+  --btn-bg:var(--verde);
   --btn-fg:#FFFFFF;
-  --shadow:0 1px 2px rgba(30,37,48,.05), 0 12px 28px -18px rgba(30,37,48,.35);
+  --shadow:0 1px 2px rgba(23,38,31,.05), 0 12px 28px -18px rgba(23,38,31,.35);
 
   --step--2:.75rem;
   --step--1:.8438rem;
@@ -87,6 +94,7 @@ h1,h2,h3,.u-display{
   letter-spacing:-.004em;
   text-wrap:balance;
   margin:0;
+  color:var(--verde-musgo);
 }
 h3{font-weight:600;letter-spacing:0}
 p{margin:0}
@@ -109,7 +117,7 @@ a{color:var(--cobalt-ink)}
 .mark{display:flex;align-items:baseline;gap:.5rem;font-family:var(--titulos);
   font-weight:700;font-size:var(--step--1);
   letter-spacing:.02em;text-transform:uppercase;color:var(--ink);text-decoration:none}
-.mark .til{color:var(--mostaza);font-size:1.5em;line-height:0;transform:translateY(-.06em)}
+.mark .til{color:var(--amarillo-fuerte);font-size:1.5em;line-height:0;transform:translateY(-.06em)}
 .nav{display:none}
 @media(min-width:920px){.nav{display:flex;gap:1.75rem;margin-left:auto;margin-right:2rem}}
 .nav a{font-family:var(--sans);font-size:var(--step--1);font-weight:500;
@@ -123,12 +131,12 @@ a{color:var(--cobalt-ink)}
 .hero__kicker{margin-bottom:1.6rem}
 .hero h1{font-size:var(--hero);letter-spacing:-.01em}
 .hero h1 .l2{display:block;color:var(--cobalt-ink)}
-/* Lo que se descarta va apagado; el azul de marca queda reservado
+/* Lo que se descarta va apagado; el verde de marca queda reservado
    para lo que sí queremos que pase. */
 .strike{position:relative;display:inline-block;color:var(--ink-2)}
 .strike::after{
   content:"";position:absolute;left:-.03em;right:-.03em;top:56%;height:.075em;
-  background:var(--mostaza);transform:scaleX(0);transform-origin:left center;
+  background:var(--amarillo-fuerte);transform:scaleX(0);transform-origin:left center;
   animation:strike .55s .5s cubic-bezier(.65,0,.35,1) forwards;
 }
 @keyframes strike{to{transform:scaleX(1)}}
@@ -150,7 +158,7 @@ a{color:var(--cobalt-ink)}
 
 .presenta{display:flex;align-items:center;gap:.85rem;margin-bottom:1.6rem}
 .presenta__foto{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
-  background:var(--ink);box-shadow:0 3px 12px -5px rgba(14,26,46,.6)}
+  background:var(--ink);box-shadow:0 3px 12px -5px rgba(23,38,31,.6)}
 .presenta__txt{display:grid;line-height:1.3}
 .presenta__txt strong{font-weight:700;font-size:var(--step-0)}
 .presenta__txt span{font-size:var(--step--1);color:var(--ink-2)}
@@ -158,13 +166,13 @@ a{color:var(--cobalt-ink)}
 @media(max-width:979px){.shot--hero{display:none}}
 .hero__body{margin-top:1.8rem;display:grid;gap:1.15rem;max-width:56ch}
 
-/* Retrato. El fondo negro del estudio no se recorta: se funde con el azul
-   noche de la marca por mezcla de capas (screen), así el pelo conserva
+/* Retrato. El fondo negro del estudio no se recorta: se funde con un verde
+   casi negro por mezcla de capas (screen), así el pelo conserva
    todos sus bordes en vez de quedar mordido por un recorte. */
 .shot{
   position:relative;margin:0;isolation:isolate;overflow:hidden;
-  background:var(--ink);border-radius:5px;
-  box-shadow:0 24px 50px -30px rgba(14,26,46,.55);
+  background:#141C18;border-radius:5px;
+  box-shadow:0 24px 50px -30px rgba(23,38,31,.55);
 }
 .shot img{
   display:block;width:100%;height:100%;object-fit:cover;
@@ -174,8 +182,8 @@ a{color:var(--cobalt-ink)}
   position:absolute;left:0;right:0;bottom:0;
   padding:2.5rem 1.15rem .9rem;
   font-size:var(--step--2);font-weight:700;letter-spacing:.11em;text-transform:uppercase;
-  color:#EAF0FA;
-  background:linear-gradient(to top,rgba(14,26,46,.85),rgba(14,26,46,0));
+  color:#F4EFD9;
+  background:linear-gradient(to top,rgba(23,38,31,.85),rgba(23,38,31,0));
 }
 .shot--hero{aspect-ratio:4/5;width:100%;max-width:400px;margin-inline:auto}
 @media(min-width:980px){.shot--hero{max-width:none}}
@@ -209,7 +217,7 @@ section{padding-block:clamp(3rem,7vw,5rem)}
 .sec-head h2{font-size:var(--step-3)}
 
 /* ---------- globos de diálogo ----------
-   Lo que dice el alumno va en el globo, con el azul suave que la guía
+   Lo que dice el alumno va en el globo, con el celeste suave que la guía
    reserva justamente para eso. Al lado, la respuesta de Tati. */
 .dialogos{display:grid;gap:2.5rem;border-top:1px solid var(--line);padding-top:2.5rem}
 .dialogo{display:grid;gap:1.15rem}
@@ -217,12 +225,12 @@ section{padding-block:clamp(3rem,7vw,5rem)}
   .dialogo{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3rem;align-items:start}
 }
 .globo{position:relative;align-self:start;
-  background:var(--azul-suave);color:var(--ink);
+  background:var(--celeste-suave);color:var(--ink);
   font-family:var(--subtitulos);font-size:var(--step-1);line-height:1.45;
   padding:1.15rem 1.35rem;border-radius:16px 16px 16px 2px}
 .globo::after{content:"";position:absolute;left:0;bottom:-10px;
   border-style:solid;border-width:10px 13px 0 0;
-  border-color:var(--azul-suave) transparent transparent transparent}
+  border-color:var(--celeste-suave) transparent transparent transparent}
 .respuesta{padding-left:1.15rem;border-left:3px solid var(--verde-musgo)}
 @media(min-width:820px){.respuesta{padding-top:.35rem}}
 .respuesta__quien{font-family:var(--subtitulos);font-size:var(--step--2);font-weight:600;
@@ -251,16 +259,16 @@ section{padding-block:clamp(3rem,7vw,5rem)}
 .precio{border-top:1px solid var(--line);padding-top:1rem;margin-top:.2rem}
 .precio__linea{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
 .precio__antes{font-size:var(--step-0);color:var(--ink-2);text-decoration:line-through;
-  text-decoration-color:var(--mostaza);text-decoration-thickness:2px}
+  text-decoration-color:var(--amarillo-fuerte);text-decoration-thickness:2px}
 .precio__ahora{font-family:var(--titulos);font-size:var(--step-3);font-weight:700;letter-spacing:-.01em;line-height:1}
 .precio__mes{font-size:var(--step--1);color:var(--ink-2)}
 .precio__detalle{font-size:var(--step--1);color:var(--ink-2);margin-top:.45rem}
 
-.gratis{display:inline-block;background:var(--verde-musgo);color:#FFFFFF;
+.gratis{display:inline-block;background:var(--amarillo);color:var(--verde-musgo);
   font-size:var(--step--2);font-weight:700;text-transform:uppercase;letter-spacing:.09em;
   padding:.4rem .7rem;border-radius:2px}
 .aviso{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.1rem;
-  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mostaza);
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amarillo-fuerte);
   border-radius:4px;padding:1rem 1.2rem;margin-bottom:2rem}
 .aviso p{font-size:var(--step-0);color:var(--ink);margin:0}
 .aviso strong{font-weight:700}
@@ -274,7 +282,7 @@ section{padding-block:clamp(3rem,7vw,5rem)}
 .level__name{font-weight:700;font-size:var(--step-0)}
 .level__what{color:var(--ink-2);font-size:var(--step-0);grid-column:2/-1}
 @media(min-width:760px){.level__what{grid-column:auto}}
-.intensive{background:var(--azul-suave);border-block:1px solid var(--line)}
+.intensive{background:var(--celeste-suave);border-block:1px solid var(--line)}
 .intensive__grid{display:grid;gap:2rem}
 @media(min-width:860px){.intensive__grid{grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}}
 .intensive h2{font-size:var(--step-3)}
@@ -355,7 +363,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
 .err{display:none;margin-left:2.35rem;margin-top:.7rem;font-size:var(--step--1);color:var(--alerta);
   font-family:var(--sans);font-weight:600}
 .q.is-bad .err{display:block}
-.q.is-bad .opt,.q.is-bad .txt{border-color:var(--mostaza);box-shadow:inset 3px 0 0 var(--mostaza)}
+.q.is-bad .opt,.q.is-bad .txt{border-color:var(--amarillo-fuerte);box-shadow:inset 3px 0 0 var(--amarillo-fuerte)}
 
 .submit{padding-top:2rem;border-top:1px solid var(--line);display:grid;gap:.9rem;justify-items:start}
 
@@ -386,7 +394,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
     font-weight:700;font-size:var(--step-0);letter-spacing:-.005em;
     padding:1.05rem 1.25rem;
     padding-bottom:calc(1.05rem + env(safe-area-inset-bottom,0px));
-    box-shadow:0 -10px 26px -14px rgba(14,26,46,.55);
+    box-shadow:0 -10px 26px -14px rgba(23,38,31,.55);
     transform:translateY(115%);transition:transform .28s cubic-bezier(.4,0,.2,1);
   }
   .cta-fija.is-on{transform:translateY(0)}
@@ -427,12 +435,12 @@ section:has(> .mancha){position:relative;overflow:hidden}
 .test__intro{display:grid;gap:1.4rem;justify-items:start}
 .test__facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
 .test__facts li{font-family:var(--subtitulos);font-size:var(--step--1);font-weight:600;
-  background:var(--azul-suave);color:var(--cobalt-ink);padding:.35rem .7rem;border-radius:2px}
+  background:var(--celeste-suave);color:var(--cobalt-ink);padding:.35rem .7rem;border-radius:2px}
 .test__top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem}
 .test__lvl{font-family:var(--subtitulos);font-size:var(--step--2);font-weight:600;
   text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2)}
 .test__bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:1.6rem}
-.test__bar span{display:block;height:100%;width:0;background:var(--cobalt);transition:width .25s ease}
+.test__bar span{display:block;height:100%;width:0;background:var(--verde-brasil);transition:width .25s ease}
 .test__q{padding:0;border:0;margin:0;min-width:0}
 .test__q legend{display:block;width:100%;padding:0;margin-bottom:.4rem}
 .test__q legend:focus{outline:none}
@@ -450,7 +458,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
 .test__blocks{list-style:none;margin:1.25rem 0 1.6rem;padding:0;border-top:1px solid var(--line)}
 .test__blocks li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.8rem;align-items:center;
   padding:.6rem .5rem;border-bottom:1px solid var(--line);font-size:var(--step--1)}
-.test__blocks li.is-me{background:var(--azul-suave);font-weight:700}
+.test__blocks li.is-me{background:var(--celeste-suave);font-weight:700}
 .test__blocks .cod{font-weight:700;color:var(--cobalt-ink);font-variant-numeric:tabular-nums}
 .test__dots{display:flex;gap:.3rem}
 .test__dots i{width:.7rem;height:.7rem;border-radius:50%;background:var(--line-strong);opacity:.5}
@@ -475,11 +483,11 @@ section:has(> .mancha){position:relative;overflow:hidden}
 .curso .card__foot{display:grid;gap:.6rem}
 .card .curso__datos{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0!important;margin:0}
 .curso__datos li{font-family:var(--subtitulos);font-size:var(--step--2);font-weight:600;
-  background:var(--azul-suave);color:var(--cobalt-ink);padding:.28rem .55rem;border-radius:2px}
+  background:var(--celeste-suave);color:var(--cobalt-ink);padding:.28rem .55rem;border-radius:2px}
 .card .curso__promo{display:inline-block;background:var(--verde-musgo);color:#fff;font-size:var(--step--2);
   font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.3rem .6rem;border-radius:2px;margin-bottom:.55rem}
 .curso__compara{display:flex;align-items:center;gap:.55rem;margin-top:.75rem;
-  background:rgba(229,169,59,.17);border-radius:3px;padding:.55rem .75rem;font-size:var(--step--1);color:var(--ink)}
+  background:rgba(250,213,81,.3);border-radius:3px;padding:.55rem .75rem;font-size:var(--step--1);color:var(--ink)}
 .curso .precio__ahora{color:var(--ink)}
 .curso .precio__antes{font-size:var(--step-1);font-weight:600;text-decoration-thickness:3px}
 .card .curso__compara{color:var(--ink)}
@@ -491,7 +499,7 @@ section:has(> .mancha){position:relative;overflow:hidden}
 .curso__mods li strong{display:block;color:var(--ink);font-weight:600}
 .cursos__pie{margin-top:1.5rem}
 .test__animo{font-family:var(--subtitulos);font-size:var(--step-1);line-height:1.45;color:var(--ink);
-  background:var(--azul-suave);border-radius:16px 16px 16px 2px;padding:1rem 1.2rem;margin-top:1.2rem}
+  background:var(--celeste-suave);border-radius:16px 16px 16px 2px;padding:1rem 1.2rem;margin-top:1.2rem}
 .test__reco{margin-top:2rem;display:grid;gap:.8rem}
 .test__reco .test__rec{margin-bottom:.4rem}
 .test__msg{margin-top:1.75rem;margin-bottom:0}
@@ -1046,8 +1054,9 @@ function guardarEnPlanilla(datos){
         "translate(" + (i * S) + " 0) rotate(" + (Math.floor(rnd() * 4) * 90) + " " + (S / 2) + " " + (S / 2) + ")");
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", "M0 0 H" + S + " A" + S + " " + S + " 0 0 0 0 " + S + " Z");
-      p.setAttribute("fill", rnd() > 0.16 ? "var(--cobalt)" : "var(--mango)");
-      p.setAttribute("opacity", "0.9");
+      const r = rnd();
+      p.setAttribute("fill", r < .6 ? "var(--verde-brasil)" : r < .82 ? "var(--amarillo)" : "var(--celeste)");
+      p.setAttribute("opacity", "1");
       g.appendChild(p);
       svg.appendChild(g);
     }
